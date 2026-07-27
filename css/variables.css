@@ -1,0 +1,35 @@
+/* Colour Palet v01 */
+
+:root {
+    --color-primary: #6226a0;    /* Turquesa */
+    --color-accent: #2d8c72;  /* Verde */
+    --color-gold: #aa1212;      /* Gris de botones */
+    --color-shdw: #2e2e2e;
+
+    /*Color hover*/
+    --color-primary-hover: #166534; /* Verde más oscuro para hover */   
+
+   /* Colores BG */
+    --bg-dark: #111111;
+    --bg-medio: #807e7e;
+    --bg-white: #ffffff;
+
+     /* Typography and text colors */ 
+    --color-text-dark: #6226a0;
+    --color-text-media: #481796;
+    --color-text-light: #ffffff;
+
+    /* Bordes */
+    --color-edge: #2e2e2e;
+    --radio-edge: 25px;
+    --width-edge: 1px;
+
+    /* Sombra */
+    --color-shdw: #2e2e2e;
+    --color-shdw-dark: #2e2e2e;
+
+  --s: 120px; /* control the size*/
+  --c1: #f1f1f1;
+  --c2: #560f91;
+
+}
