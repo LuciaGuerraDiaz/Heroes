@@ -88,7 +88,7 @@ h1{
     text-shadow: var(--color-text-dark);
     
     /* 3. Si el borde de 2rem tapa mucho, podés dejarlo semi-transparente o hacerlo más fino */
-    border: 2rem solid var(--color-text-dark); 
+    border: 2px solid var(--color-text-dark); 
     border-radius: 10px;
     padding: 0.5rem;
     z-index: 1;
@@ -113,7 +113,12 @@ h1{
   text-align: center;     /* Texto centrado */
   font-weight: 900;
   padding: 10px 16px;
-  margin: 2rem;      
+  /* Ancho responsivo para que no rompa en pantallas chicas */
+  width: 100%;
+  max-width: 500px; /* Ajustá este valor si querés que sea más o menos ancho en escritorio */
+  /* Centrado horizontal con un margen vertical de 2rem (arriba y abajo) pero 0 a los lados */
+  margin: 2rem auto; 
+  box-sizing: border-box; /* Asegura que el padding no sume ancho extra */     
 }
 
 #filter-gender, #filter-alignment, #filter-publisher  {
@@ -221,8 +226,45 @@ html {
     }
 }
 
+.responsive-modal-content {
+  /* Ancho y límites para pantallas grandes y chicas */
+  width: 90%;                  /* Ocupa el 90% de la pantalla en celulares */
+  max-width: 600px;            /* No se estira demasiado en monitores grandes */
+  margin: 0 auto;              /* Centrado horizontal */
+  box-sizing: border-box;       /* Evita que el padding sume ancho extra */
+  
+  /* Control de altura y scroll para que no se salga de la pantalla en mobile */
+  max-height: 85vh;            /* Ocupa como máximo el 85% del alto de la pantalla */
+  overflow-y: auto;            /* Si el contenido JS es muy largo, genera scroll interno */
+  
+  /* Espaciado interno seguro */
+  padding: 1.5rem;
+  
+  /* Rompe palabras largas o URLs inyectadas por JS para no desbordar */
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Ajustes específicos para celulares */
+@media (max-width: 768px) {
+  .responsive-modal-content {
+    width: 95%;                /* Aprovecha mejor el espacio en pantallas angostas */
+    padding: 1rem;
+  }
+}
+
 @media (orientation: landscape) {
     .seven {
     background-color: var(--bg-white);
     }
+
+
+@media (min-width: 768px) {
+    #container::before {
+        mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0) 80%);
+        -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0) 80%);
+        mask-size: 100% 100%;
+        -webkit-mask-size: 100% 100%;
+    }
+}    
 };
