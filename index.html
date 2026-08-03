@@ -59,35 +59,38 @@
   <!-- Contenedor acotado central -->
   <div class="header-inner max-w-3xl w-full mx-auto flex flex-col items-center gap-6 px-4">
     
-    <!-- FILA SUPERIOR: Distribuida en 3 zonas (Logo, Título, Botón) -->
-    <div class="w-full flex items-center justify-between gap-4">
+    <!-- FILA SUPERIOR: En mobile se apila verticalmente (flex-col) y en pantallas sm pasa a horizontal (sm:flex-row) -->
+    <div class="w-full flex flex-col sm:flex-row items-center justify-between gap-4">
       
-      <!-- Logo a la izquierda -->
-      <div class="flex-1 flex justify-start items-center ">
-        <img src="images/logo.svg" alt="Logo Hero Universe" class="h-auto object-contain" />
-      </div>
+      <!-- Logo -->
+      <div class="flex-1 flex justify-center sm:justify-start items-center shrink-0">
+      <img 
+        src="images/logo.svg" 
+        alt="Logo Hero Universe" 
+        class="w-auto object-contain" 
+        style="height: 120px;"
+       />
+    </div>
 
-      <!-- Título centrado -->
+      <!-- Título centrado (sin whitespace-nowrap) -->
       <div class="flex-1 text-center">
-        <h1 class="text-3xl sm:text-4xl font-black tracking-wider whitespace-nowrap">
+        <h1 class="text-2xl sm:text-4xl font-black tracking-wider text-center">
           <span>¡El portal supremo!</span>
         </h1>
       </div>
 
-      <!-- Boton tema-->
-      <div class="flex-1 flex justify-end items-center">
-      <button id="btn-theme" class="btn-theme relative w-16 h-8 flex items-center bg-slate-800 border-2 border-purple-500/50 rounded-full p-1 cursor-pointer transition-colors duration-300">
-      <!-- Círculo deslizante -->
-      <div id="theme-icon" class="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center text-xs shadow-md transform transition-transform duration-300">
-  </div>
-
-</button>
+      <!-- Botón tema -->
+      <div class="flex-1 flex justify-center sm:justify-end items-center">
+        <button id="btn-theme" class="btn-theme relative w-16 h-8 flex items-center bg-slate-800 border-2 border-purple-500/50 rounded-full p-1 cursor-pointer transition-colors duration-300">
+          <!-- Círculo deslizante -->
+          <div id="theme-icon" class="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center text-xs shadow-md transform transition-transform duration-300"></div>
+        </button>
       </div>
 
     </div>
 
-    <!-- PÁRRAFO DESCRIPTIVO: Abajo y centrado -->
-    <p class="text-slate-300 text-base sm:text-lg text-center font-light leading-relaxed max-w-2xl">
+    <!-- PÁRRAFO DESCRIPTIVO -->
+    <p class="text-slate-300 text-sm sm:text-lg text-center font-light leading-relaxed max-w-2xl">
       ¡Bienvenid@s! Explora y conoce a tus héroes favoritos. 
       Usa los filtros superiores para refinar tu búsqueda o navega entre las páginas con los botones inferiores.
     </p>
@@ -164,7 +167,7 @@
     </button>
 
     <!-- Dynamic Content -->
-    <div id="modal-content">
+    <div id="modal-content" class="responsive-modal-content"></div>
       <!-- Injected via JS -->
     </div>
 
